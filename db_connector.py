@@ -1,10 +1,11 @@
 import mysql.connector
 
 class DatabaseConnector:
-    def __init__(self, host="localhost", user="root", password=""):
+    def __init__(self, host="localhost", user="root", password="", database="student_registration"):
         self.host = host
         self.user = user
         self.password = password
+        self.database = database
         self.connection = None
 
     def connect(self):
@@ -12,10 +13,11 @@ class DatabaseConnector:
             self.connection = mysql.connector.connect(
                 host=self.host,
                 user=self.user,
-                password=self.password
+                password=self.password,
+                database=self.database
             )
             if self.connection.is_connected():
-                print("Connected Successfully")
+                print("Connected Successfully to the database.")
         except mysql.connector.Error as err:
             print(f"Error: {err}")
     
@@ -23,8 +25,3 @@ class DatabaseConnector:
         if self.connection and self.connection.is_connected():
             self.connection.close()
             print("Disconnected Successfully")
-
-# Usage example
-db_connector = DatabaseConnector()
-db_connector.connect()
-db_connector.disconnect()
