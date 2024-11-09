@@ -25,7 +25,7 @@ class UpdateRecord:
                 self.db_connector.connection.commit()
                 print("Record updated successfully.")
             else:
-                print("No record found with the provided Student ID.")
+                print("\nNo record found with the provided Student ID.")
                 
         except mysql.connector.Error as err:
             print(f"Error: {err}")
@@ -35,8 +35,8 @@ class UpdateRecord:
     def run(self):
         while True:
             try:
-                print("Update Student Record\n")
-                studentId = int(input("Enter Student ID to update: "))
+                print("\nUpdate Student Record\n")
+                studentId = str(input("Enter Student ID to update: "))
                 studentName = str(input("Enter new Student Name: "))
                 studentAddress = str(input("Enter new Student Address: "))
                 studentContact = str(input("Enter new Student Contact: "))

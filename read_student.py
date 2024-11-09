@@ -23,7 +23,7 @@ class ReadRecord:
                 for row in records:
                     print(f"ID: {row[0]}, Name: {row[1]}, Address: {row[2]}, Contact: {row[3]}")
             else:
-                print("No records found in the students table.")
+                print("\nNo records found in the students table.")
                 
         except mysql.connector.Error as err:
             print(f"Error: {err}")

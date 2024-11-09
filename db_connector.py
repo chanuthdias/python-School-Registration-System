@@ -24,4 +24,4 @@ class DatabaseConnector:
     def disconnect(self):
         if self.connection and self.connection.is_connected():
             self.connection.close()
-            print("Disconnected Successfully")
+            print("Disconnected Successfully\n")

@@ -21,7 +21,7 @@ class DeleteRecord:
                 self.db_connector.connection.commit()
                 print("Record deleted successfully.")
             else:
-                print("No record found with the provided Student ID.")
+                print("\nNo record found with the provided Student ID.")
                 
         except mysql.connector.Error as err:
             print(f"Error: {err}")
@@ -31,7 +31,7 @@ class DeleteRecord:
     def run(self):
         while True:
             try:
-                print("Delete Student Record\n")
+                print("\nDelete Student Record\n")
                 studentId = int(input("Enter Student ID to delete: "))
                 
                 # Call delete_student to remove the data from the database

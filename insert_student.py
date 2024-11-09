@@ -26,8 +26,8 @@ class InsertRecord:
     def run(self):
         while True:
             try:
-                print("Enter Student Record\n")
-                studentId = int(input("Enter Student ID here: "))
+                print("\nEnter Student Record\n")
+                studentId = str(input("Enter Student ID here: "))
                 studentName = str(input("Enter Student Name here: "))
                 studentAddress = str(input("Enter Student Address here: "))
                 studentContact = str(input("Enter Student Contact here: "))
