@@ -1,4 +1,7 @@
 from insert_student import InsertRecord
+from read_student import ReadRecord
+from update_student import UpdateRecord
+from delete_student import DeleteRecord
 from db_connector import DatabaseConnector
 
 class Main_Menu:
@@ -6,7 +9,12 @@ class Main_Menu:
         # Initialize and connect to the database
         self.db_connector = DatabaseConnector()
         self.db_connector.connect()
+        
+        # Initialize InsertRecord and ReadRecord with the database connector
         self.insert_record = InsertRecord(self.db_connector)
+        self.display_students = ReadRecord(self.db_connector)
+        self.update_student = UpdateRecord(self.db_connector)
+        self.delete_student = DeleteRecord(self.db_connector)
 
     def run(self):
         while True:
@@ -25,17 +33,16 @@ class Main_Menu:
                 if inputValue1 == 1:
                     self.insert_record.run()
                 elif inputValue1 == 2:
-                    print("Option to Show all Students selected.\n")
-                    # Code for showing all students would go here
+                    self.display_students.run()
                 elif inputValue1 == 3:
-                    print("Option to Update Student selected.\n")
-                    # Code for updating a student would go here
+                    self.update_student.run()
                 elif inputValue1 == 4:
-                    print("Option to Delete Student selected.\n")
-                    # Code for deleting a student would go here
+                    self.delete_student.run()
                 elif inputValue1 == 5:
-                    print("Option to Exit selected.")
+                    print("\nExiting the program.\n")
                     self.db_connector.disconnect()
                     break
+                else:
+                    print("\nInvalid choice. Please select a number between 1 and 5.\n")
             except ValueError:
-                print("\nInvalid choice. Please select 1, 2, 3, 4, or 5.\n")
+                print("\nInvalid choice. Please enter a valid integer between 1 and 5.\n")
